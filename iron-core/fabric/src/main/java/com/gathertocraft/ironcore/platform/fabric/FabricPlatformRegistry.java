@@ -10,8 +10,8 @@ import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityT
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
@@ -26,7 +26,7 @@ public final class FabricPlatformRegistry implements PlatformRegistry {
 
   @Override
   public <T> Supplier<T> register(
-      Registry<? super T> registry, Identifier id, Supplier<T> supplier) {
+      Registry<? super T> registry, ResourceLocation id, Supplier<T> supplier) {
     T value = supplier.get();
     Registry.register(registry, id, value);
     return () -> value;

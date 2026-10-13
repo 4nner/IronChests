@@ -10,7 +10,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -26,49 +26,52 @@ public enum ChestTypes implements TierSpec {
       126,
       14,
       "netherite_chest",
-      Identifier.fromNamespaceAndPath(IronChestsCommon.MOD_ID, "entity/chest/netherite_chest")),
+      ResourceLocation.fromNamespaceAndPath(
+          IronChestsCommon.MOD_ID, "entity/chest/netherite_chest")),
   OBSIDIAN(
       108,
       12,
       "obsidian_chest",
-      Identifier.fromNamespaceAndPath(IronChestsCommon.MOD_ID, "entity/chest/obsidian_chest")),
+      ResourceLocation.fromNamespaceAndPath(
+          IronChestsCommon.MOD_ID, "entity/chest/obsidian_chest")),
   CRYSTAL(
       108,
       12,
       "crystal_chest",
-      Identifier.fromNamespaceAndPath(IronChestsCommon.MOD_ID, "entity/chest/crystal_chest")),
+      ResourceLocation.fromNamespaceAndPath(IronChestsCommon.MOD_ID, "entity/chest/crystal_chest")),
   DIAMOND(
       108,
       12,
       "diamond_chest",
-      Identifier.fromNamespaceAndPath(IronChestsCommon.MOD_ID, "entity/chest/diamond_chest")),
+      ResourceLocation.fromNamespaceAndPath(IronChestsCommon.MOD_ID, "entity/chest/diamond_chest")),
   EMERALD(
       108,
       12,
       "emerald_chest",
-      Identifier.fromNamespaceAndPath(IronChestsCommon.MOD_ID, "entity/chest/emerald_chest")),
+      ResourceLocation.fromNamespaceAndPath(IronChestsCommon.MOD_ID, "entity/chest/emerald_chest")),
   GOLD(
       81,
       9,
       "gold_chest",
-      Identifier.fromNamespaceAndPath(IronChestsCommon.MOD_ID, "entity/chest/gold_chest")),
+      ResourceLocation.fromNamespaceAndPath(IronChestsCommon.MOD_ID, "entity/chest/gold_chest")),
   IRON(
       54,
       9,
       "iron_chest",
-      Identifier.fromNamespaceAndPath(IronChestsCommon.MOD_ID, "entity/chest/iron_chest")),
+      ResourceLocation.fromNamespaceAndPath(IronChestsCommon.MOD_ID, "entity/chest/iron_chest")),
   COPPER(
       45,
       9,
       "copper_chest",
-      Identifier.fromNamespaceAndPath(IronChestsCommon.MOD_ID, "entity/chest/copper_chest")),
-  CHRISTMAS(27, 9, "christmas_chest", Identifier.withDefaultNamespace("entity/chest/christmas")),
+      ResourceLocation.fromNamespaceAndPath(IronChestsCommon.MOD_ID, "entity/chest/copper_chest")),
+  CHRISTMAS(
+      27, 9, "christmas_chest", ResourceLocation.withDefaultNamespace("entity/chest/christmas")),
   DIRT(
       126,
       14,
       "dirt_chest",
-      Identifier.fromNamespaceAndPath(IronChestsCommon.MOD_ID, "entity/chest/dirt_chest")),
-  WOOD(27, 9, null, Identifier.withDefaultNamespace("entity/chest/normal"));
+      ResourceLocation.fromNamespaceAndPath(IronChestsCommon.MOD_ID, "entity/chest/dirt_chest")),
+  WOOD(27, 9, null, ResourceLocation.withDefaultNamespace("entity/chest/normal"));
 
   public static final ChestTypes[] PLAYABLE = {
     DIRT, COPPER, IRON, GOLD, DIAMOND, EMERALD, CRYSTAL, OBSIDIAN, NETHERITE, CHRISTMAS
@@ -77,7 +80,7 @@ public enum ChestTypes implements TierSpec {
   public final int size;
   public final int rowLength;
   public final String registryId;
-  public final Identifier texture;
+  public final ResourceLocation texture;
 
   private static final Map<ChestTypes, Integer> CONFIGURED_ROWS = new EnumMap<>(ChestTypes.class);
 
@@ -85,7 +88,7 @@ public enum ChestTypes implements TierSpec {
   private @Nullable Supplier<? extends BlockEntityType<? extends ChestBlockEntity>> blockEntityType;
   private @Nullable Supplier<MenuType<ChestScreenHandler>> menuType;
 
-  ChestTypes(int size, int rowLength, String registryId, Identifier texture) {
+  ChestTypes(int size, int rowLength, String registryId, ResourceLocation texture) {
     this.size = size;
     this.rowLength = rowLength;
     this.registryId = registryId;

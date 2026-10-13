@@ -11,8 +11,8 @@ import java.util.function.Supplier;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.component.ItemLore;
@@ -49,7 +49,7 @@ public class ModItems {
                 Platforms.registry()
                     .register(
                         BuiltInRegistries.ITEM,
-                        Identifier.fromNamespaceAndPath(IronChestsCommon.MOD_ID, id),
+                        ResourceLocation.fromNamespaceAndPath(IronChestsCommon.MOD_ID, id),
                         supplier)));
   }
 
@@ -82,7 +82,8 @@ public class ModItems {
     return new Item.Properties()
         .setId(
             ResourceKey.create(
-                Registries.ITEM, Identifier.fromNamespaceAndPath(IronChestsCommon.MOD_ID, name)));
+                Registries.ITEM,
+                ResourceLocation.fromNamespaceAndPath(IronChestsCommon.MOD_ID, name)));
   }
 
   private static Item.Properties blockItemSettings(String name) {

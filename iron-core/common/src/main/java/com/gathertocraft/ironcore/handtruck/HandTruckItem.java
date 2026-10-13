@@ -14,7 +14,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.Container;
@@ -113,7 +113,7 @@ public class HandTruckItem extends Item {
 
     CompoundTag beTag = entity.saveWithoutMetadata(level.registryAccess());
     CompoundTag stateTag = NbtUtils.writeBlockState(state);
-    Identifier blockId = BuiltInRegistries.BLOCK.getKey(state.getBlock());
+    ResourceLocation blockId = BuiltInRegistries.BLOCK.getKey(state.getBlock());
 
     level.removeBlockEntity(pos);
     level.removeBlock(pos, false);

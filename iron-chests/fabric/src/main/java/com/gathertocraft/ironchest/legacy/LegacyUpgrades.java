@@ -5,8 +5,8 @@ import java.util.Map;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 
 /**
@@ -55,7 +55,8 @@ public final class LegacyUpgrades {
   public static void registerAll() {
     for (Map.Entry<String, String> entry : TARGETS.entrySet()) {
       String id = entry.getKey();
-      Identifier identifier = Identifier.fromNamespaceAndPath(IronChestsCommon.MOD_ID, id);
+      ResourceLocation identifier =
+          ResourceLocation.fromNamespaceAndPath(IronChestsCommon.MOD_ID, id);
       LegacyUpgradeItem item =
           new LegacyUpgradeItem(
               entry.getValue(),

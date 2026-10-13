@@ -16,8 +16,8 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.component.ItemLore;
@@ -58,7 +58,7 @@ public class ModCoreItems {
                     .setId(
                         ResourceKey.create(
                             Registries.ITEM,
-                            Identifier.fromNamespaceAndPath(
+                            ResourceLocation.fromNamespaceAndPath(
                                 IronCoreCommon.MOD_ID, "container_key")))
                     .stacksTo(1)
                     .component(
@@ -86,7 +86,7 @@ public class ModCoreItems {
                 Platforms.registry()
                     .register(
                         BuiltInRegistries.ITEM,
-                        Identifier.fromNamespaceAndPath(IronCoreCommon.MOD_ID, id),
+                        ResourceLocation.fromNamespaceAndPath(IronCoreCommon.MOD_ID, id),
                         supplier)));
   }
 
@@ -107,7 +107,8 @@ public class ModCoreItems {
     return new Item.Properties()
         .setId(
             ResourceKey.create(
-                Registries.ITEM, Identifier.fromNamespaceAndPath(IronCoreCommon.MOD_ID, name)))
+                Registries.ITEM,
+                ResourceLocation.fromNamespaceAndPath(IronCoreCommon.MOD_ID, name)))
         .stacksTo(1)
         .durability(durability);
   }
@@ -117,7 +118,8 @@ public class ModCoreItems {
     return new Item.Properties()
         .setId(
             ResourceKey.create(
-                Registries.ITEM, Identifier.fromNamespaceAndPath(IronCoreCommon.MOD_ID, name)))
+                Registries.ITEM,
+                ResourceLocation.fromNamespaceAndPath(IronCoreCommon.MOD_ID, name)))
         .component(
             DataComponents.LORE,
             new ItemLore(

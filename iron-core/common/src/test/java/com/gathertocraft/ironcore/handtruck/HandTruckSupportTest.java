@@ -11,7 +11,7 @@ import static com.gathertocraft.ironcore.handtruck.HandTruckSupport.Deny.SPAWNER
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import org.junit.jupiter.api.Test;
 
 class HandTruckSupportTest {
@@ -81,7 +81,7 @@ class HandTruckSupportTest {
         1,
         HandTruckSupport.moveCost(
             new CarriedBlock(
-                Identifier.withDefaultNamespace("chest"),
+                ResourceLocation.withDefaultNamespace("chest"),
                 new CompoundTag(),
                 new CompoundTag(),
                 false)));
@@ -93,7 +93,7 @@ class HandTruckSupportTest {
         10,
         HandTruckSupport.moveCost(
             new CarriedBlock(
-                Identifier.withDefaultNamespace("chest"),
+                ResourceLocation.withDefaultNamespace("chest"),
                 new CompoundTag(),
                 new CompoundTag(),
                 true)));

@@ -7,7 +7,7 @@ import com.gathertocraft.ironcore.platform.Platforms;
 import java.util.function.Supplier;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 public class ModDataComponents {
   private ModDataComponents() {}
@@ -20,7 +20,7 @@ public class ModDataComponents {
         Platforms.registry()
             .register(
                 BuiltInRegistries.DATA_COMPONENT_TYPE,
-                Identifier.fromNamespaceAndPath(IronCoreCommon.MOD_ID, "lock_data"),
+                ResourceLocation.fromNamespaceAndPath(IronCoreCommon.MOD_ID, "lock_data"),
                 () ->
                     DataComponentType.<KeyData>builder()
                         .persistent(KeyData.CODEC)
@@ -30,7 +30,7 @@ public class ModDataComponents {
         Platforms.registry()
             .register(
                 BuiltInRegistries.DATA_COMPONENT_TYPE,
-                Identifier.fromNamespaceAndPath(IronCoreCommon.MOD_ID, "carried_block"),
+                ResourceLocation.fromNamespaceAndPath(IronCoreCommon.MOD_ID, "carried_block"),
                 () ->
                     DataComponentType.<CarriedBlock>builder()
                         .persistent(CarriedBlock.CODEC)

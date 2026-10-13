@@ -6,7 +6,7 @@ import io.netty.buffer.ByteBuf;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 /**
  * A lifted block riding on a hand truck stack: which block it was, its blockstate, its block entity
@@ -14,13 +14,13 @@ import net.minecraft.resources.Identifier;
  * durability cost).
  */
 public record CarriedBlock(
-    Identifier blockId, CompoundTag stateTag, CompoundTag beTag, boolean spawnerMove) {
+    ResourceLocation blockId, CompoundTag stateTag, CompoundTag beTag, boolean spawnerMove) {
   public static final Codec<CarriedBlock> CODEC =
       RecordCodecBuilder.create(
           instance ->
               instance
                   .group(
-                      Identifier.CODEC.fieldOf("block").forGetter(CarriedBlock::blockId),
+                      ResourceLocation.CODEC.fieldOf("block").forGetter(CarriedBlock::blockId),
                       CompoundTag.CODEC.fieldOf("state").forGetter(CarriedBlock::stateTag),
                       CompoundTag.CODEC.fieldOf("block_entity").forGetter(CarriedBlock::beTag),
                       Codec.BOOL.fieldOf("spawner_move").forGetter(CarriedBlock::spawnerMove))
@@ -28,7 +28,7 @@ public record CarriedBlock(
 
   public static final StreamCodec<ByteBuf, CarriedBlock> STREAM_CODEC =
       StreamCodec.composite(
-          Identifier.STREAM_CODEC,
+          ResourceLocation.STREAM_CODEC,
           CarriedBlock::blockId,
           ByteBufCodecs.COMPOUND_TAG,
           CarriedBlock::stateTag,

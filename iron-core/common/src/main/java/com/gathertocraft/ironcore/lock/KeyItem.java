@@ -79,7 +79,7 @@ public class KeyItem extends Item {
     KeyRegistry.Entry entry = id == null ? null : registry.get(id);
     if (entry == null) {
       UUID fresh = id != null ? id : UUID.randomUUID();
-      entry = registry.create(fresh, holder.getUUID(), holder.getGameProfile().name());
+      entry = registry.create(fresh, holder.getUUID(), holder.getGameProfile().getName());
       writeKeyBinding(stack, fresh, entry.code());
     }
     syncNameFromStack(registry, stack, entry);

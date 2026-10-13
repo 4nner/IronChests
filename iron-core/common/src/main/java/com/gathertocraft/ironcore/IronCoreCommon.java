@@ -10,8 +10,8 @@ import com.mojang.logging.LogUtils;
 import java.io.IOException;
 import java.nio.file.Path;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
 import org.slf4j.Logger;
 
@@ -21,7 +21,7 @@ public final class IronCoreCommon {
   public static final String MOD_ID = "ironcore";
   public static final ResourceKey<CreativeModeTab> TAB =
       ResourceKey.create(
-          Registries.CREATIVE_MODE_TAB, Identifier.fromNamespaceAndPath(MOD_ID, "general"));
+          Registries.CREATIVE_MODE_TAB, ResourceLocation.fromNamespaceAndPath(MOD_ID, "general"));
 
   private static final Logger LOGGER = LogUtils.getLogger();
 

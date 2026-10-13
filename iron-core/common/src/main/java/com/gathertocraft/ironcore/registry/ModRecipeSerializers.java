@@ -4,7 +4,7 @@ import com.gathertocraft.ironcore.IronCoreCommon;
 import com.gathertocraft.ironcore.lock.KeyDuplicationRecipe;
 import com.gathertocraft.ironcore.platform.Platforms;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 public class ModRecipeSerializers {
   private ModRecipeSerializers() {}
@@ -13,7 +13,7 @@ public class ModRecipeSerializers {
     Platforms.registry()
         .register(
             BuiltInRegistries.RECIPE_SERIALIZER,
-            Identifier.fromNamespaceAndPath(IronCoreCommon.MOD_ID, "key_duplication"),
+            ResourceLocation.fromNamespaceAndPath(IronCoreCommon.MOD_ID, "key_duplication"),
             () -> KeyDuplicationRecipe.SERIALIZER);
   }
 }

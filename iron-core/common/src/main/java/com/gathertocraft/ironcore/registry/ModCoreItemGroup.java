@@ -13,7 +13,7 @@ public class ModCoreItemGroup {
     Platforms.registry()
         .register(
             BuiltInRegistries.CREATIVE_MODE_TAB,
-            IronCoreCommon.TAB.identifier(),
+            IronCoreCommon.TAB.location(),
             () ->
                 Platforms.registry()
                     .creativeTab(

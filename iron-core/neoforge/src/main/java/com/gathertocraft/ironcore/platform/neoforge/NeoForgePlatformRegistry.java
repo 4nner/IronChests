@@ -13,8 +13,8 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
@@ -72,7 +72,7 @@ public final class NeoForgePlatformRegistry implements PlatformRegistry {
     this.buses.put(namespace, modBus);
   }
 
-  private Registers registersFor(Identifier id) {
+  private Registers registersFor(ResourceLocation id) {
     Registers found = this.registers.get(id.getNamespace());
     if (found == null) {
       throw new IllegalStateException(
@@ -87,7 +87,7 @@ public final class NeoForgePlatformRegistry implements PlatformRegistry {
   @Override
   @SuppressWarnings("unchecked")
   public <T> Supplier<T> register(
-      Registry<? super T> registry, Identifier id, Supplier<T> supplier) {
+      Registry<? super T> registry, ResourceLocation id, Supplier<T> supplier) {
     Registers target = registersFor(id);
     if (registry == BuiltInRegistries.BLOCK) {
       return (Supplier<T>) target.blocks.register(id.getPath(), () -> (Block) supplier.get());
@@ -135,8 +135,8 @@ public final class NeoForgePlatformRegistry implements PlatformRegistry {
       ResourceKey<CreativeModeTab> tab, Supplier<List<? extends ItemLike>> itemsSupplier) {
     IEventBus bus =
         Objects.requireNonNull(
-            this.buses.get(tab.identifier().getNamespace()),
-            "Namespace '" + tab.identifier().getNamespace() + "' is not initialized");
+            this.buses.get(tab.location().getNamespace()),
+            "Namespace '" + tab.location().getNamespace() + "' is not initialized");
     bus.addListener(
         (BuildCreativeModeTabContentsEvent event) -> {
           if (!event.getTabKey().equals(tab)) {

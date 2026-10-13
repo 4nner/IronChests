@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import net.minecraft.core.UUIDUtil;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.datafix.DataFixTypes;
 import net.minecraft.world.entity.player.Player;
@@ -62,7 +62,7 @@ public final class KeyRegistry extends SavedData {
 
   public static final SavedDataType<KeyRegistry> TYPE =
       new SavedDataType<>(
-          Identifier.fromNamespaceAndPath(IronCoreCommon.MOD_ID, "key_registry"),
+          ResourceLocation.fromNamespaceAndPath(IronCoreCommon.MOD_ID, "key_registry"),
           KeyRegistry::new,
           CODEC,
           // No dedicated fixer exists for mod data; command storage treats its content as an
@@ -141,7 +141,7 @@ public final class KeyRegistry extends SavedData {
       }
       // Name fallback: entries added while the player was offline (or on an offline-mode
       // server) may carry a different UUID than the live player.
-      String name = player.getGameProfile().name();
+      String name = player.getGameProfile().getName();
       if (!name.isEmpty()) {
         for (String trustedName : trusted.values()) {
           if (trustedName.equalsIgnoreCase(name)) {
@@ -181,7 +181,7 @@ public final class KeyRegistry extends SavedData {
 
   /** Mints a new entry for a fresh key. The minter becomes its owner. */
   public Entry create(Player minter) {
-    return create(UUID.randomUUID(), minter.getUUID(), minter.getGameProfile().name());
+    return create(UUID.randomUUID(), minter.getUUID(), minter.getGameProfile().getName());
   }
 
   /** Rebuilds an entry for an id whose record is missing (should not normally happen). */

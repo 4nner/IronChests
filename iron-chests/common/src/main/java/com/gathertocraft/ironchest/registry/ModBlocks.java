@@ -6,8 +6,8 @@ import com.gathertocraft.ironchest.blocks.GenericChestBlock;
 import com.gathertocraft.ironcore.platform.Platforms;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
@@ -20,7 +20,7 @@ public class ModBlocks {
           Platforms.registry()
               .register(
                   BuiltInRegistries.BLOCK,
-                  Identifier.fromNamespaceAndPath(IronChestsCommon.MOD_ID, type.registryId),
+                  ResourceLocation.fromNamespaceAndPath(IronChestsCommon.MOD_ID, type.registryId),
                   () -> create(type)));
     }
   }
@@ -34,6 +34,6 @@ public class ModBlocks {
         .setId(
             ResourceKey.create(
                 Registries.BLOCK,
-                Identifier.fromNamespaceAndPath(IronChestsCommon.MOD_ID, type.registryId)));
+                ResourceLocation.fromNamespaceAndPath(IronChestsCommon.MOD_ID, type.registryId)));
   }
 }

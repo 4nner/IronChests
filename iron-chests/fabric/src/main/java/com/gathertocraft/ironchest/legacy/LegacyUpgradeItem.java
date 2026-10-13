@@ -2,7 +2,7 @@ package com.gathertocraft.ironchest.legacy;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -41,7 +41,8 @@ public final class LegacyUpgradeItem extends Item {
       return;
     }
     Item target =
-        BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath("ironcore", this.targetId));
+        BuiltInRegistries.ITEM.getValue(
+            ResourceLocation.fromNamespaceAndPath("ironcore", this.targetId));
     if (target == null || target == this) {
       return;
     }

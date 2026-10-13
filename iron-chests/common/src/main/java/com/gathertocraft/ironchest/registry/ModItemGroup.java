@@ -14,7 +14,7 @@ public class ModItemGroup {
     Platforms.registry()
         .register(
             BuiltInRegistries.CREATIVE_MODE_TAB,
-            IronChestsCommon.TAB.identifier(),
+            IronChestsCommon.TAB.location(),
             () ->
                 Platforms.registry()
                     .creativeTab(

@@ -6,7 +6,7 @@ import com.gathertocraft.ironchest.blocks.blockentities.CrystalChestEntity;
 import com.gathertocraft.ironchest.blocks.blockentities.GenericChestEntity;
 import com.gathertocraft.ironcore.platform.Platforms;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 public class ModBlockEntityType {
   private ModBlockEntityType() {}
@@ -18,7 +18,7 @@ public class ModBlockEntityType {
             Platforms.registry()
                 .register(
                     BuiltInRegistries.BLOCK_ENTITY_TYPE,
-                    Identifier.fromNamespaceAndPath(IronChestsCommon.MOD_ID, type.registryId),
+                    ResourceLocation.fromNamespaceAndPath(IronChestsCommon.MOD_ID, type.registryId),
                     () ->
                         Platforms.registry()
                             .blockEntityType(CrystalChestEntity::new, type.getBlock())));
@@ -27,7 +27,7 @@ public class ModBlockEntityType {
             Platforms.registry()
                 .register(
                     BuiltInRegistries.BLOCK_ENTITY_TYPE,
-                    Identifier.fromNamespaceAndPath(IronChestsCommon.MOD_ID, type.registryId),
+                    ResourceLocation.fromNamespaceAndPath(IronChestsCommon.MOD_ID, type.registryId),
                     () ->
                         Platforms.registry()
                             .blockEntityType(

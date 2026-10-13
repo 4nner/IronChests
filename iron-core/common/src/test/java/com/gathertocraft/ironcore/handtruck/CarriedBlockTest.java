@@ -7,7 +7,7 @@ import io.netty.buffer.Unpooled;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import org.junit.jupiter.api.Test;
 
 class CarriedBlockTest {
@@ -17,7 +17,7 @@ class CarriedBlockTest {
     CompoundTag be = new CompoundTag();
     be.putString("id", "minecraft:chest");
     be.putInt("size", 27);
-    return new CarriedBlock(Identifier.withDefaultNamespace("chest"), state, be, spawnerMove);
+    return new CarriedBlock(ResourceLocation.withDefaultNamespace("chest"), state, be, spawnerMove);
   }
 
   @Test

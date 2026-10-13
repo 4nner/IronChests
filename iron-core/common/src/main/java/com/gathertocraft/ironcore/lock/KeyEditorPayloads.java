@@ -10,7 +10,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -20,9 +20,9 @@ public final class KeyEditorPayloads {
 
   public record Add(String name) implements CustomPacketPayload {
     // createType(String) treats its arg as a path under minecraft:, so build the Type with an
-    // explicit Identifier instead.
+    // explicit ResourceLocation instead.
     public static final Type<Add> TYPE =
-        new Type<>(Identifier.fromNamespaceAndPath(IronCoreCommon.MOD_ID, "key_trust_add"));
+        new Type<>(ResourceLocation.fromNamespaceAndPath(IronCoreCommon.MOD_ID, "key_trust_add"));
     public static final StreamCodec<ByteBuf, Add> CODEC =
         StreamCodec.composite(ByteBufCodecs.STRING_UTF8, Add::name, Add::new);
 
@@ -34,7 +34,8 @@ public final class KeyEditorPayloads {
 
   public record Remove(String uuid) implements CustomPacketPayload {
     public static final Type<Remove> TYPE =
-        new Type<>(Identifier.fromNamespaceAndPath(IronCoreCommon.MOD_ID, "key_trust_remove"));
+        new Type<>(
+            ResourceLocation.fromNamespaceAndPath(IronCoreCommon.MOD_ID, "key_trust_remove"));
     public static final StreamCodec<ByteBuf, Remove> CODEC =
         StreamCodec.composite(ByteBufCodecs.STRING_UTF8, Remove::uuid, Remove::new);
 
@@ -51,7 +52,7 @@ public final class KeyEditorPayloads {
    */
   public record Sync(String body) implements CustomPacketPayload {
     public static final Type<Sync> TYPE =
-        new Type<>(Identifier.fromNamespaceAndPath(IronCoreCommon.MOD_ID, "key_trust_sync"));
+        new Type<>(ResourceLocation.fromNamespaceAndPath(IronCoreCommon.MOD_ID, "key_trust_sync"));
     public static final StreamCodec<ByteBuf, Sync> CODEC =
         StreamCodec.composite(ByteBufCodecs.STRING_UTF8, Sync::body, Sync::new);
 
@@ -133,7 +134,7 @@ public final class KeyEditorPayloads {
     }
     UUID id = resolveId(server, name);
     ServerPlayer target = server.getPlayerList().getPlayerByName(name);
-    String display = target != null ? target.getGameProfile().name() : name;
+    String display = target != null ? target.getGameProfile().getName() : name;
     if (menu.trustedSnapshot().containsKey(id)) {
       player.sendSystemMessage(
           Component.translatable("message.ironcore.key_already_listed", display)

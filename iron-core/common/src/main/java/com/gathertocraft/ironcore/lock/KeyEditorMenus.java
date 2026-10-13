@@ -4,7 +4,7 @@ import com.gathertocraft.ironcore.IronCoreCommon;
 import com.gathertocraft.ironcore.platform.Platforms;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
 
@@ -19,7 +19,7 @@ public class KeyEditorMenus {
         Platforms.registry()
             .register(
                 BuiltInRegistries.MENU,
-                Identifier.fromNamespaceAndPath(IronCoreCommon.MOD_ID, "key_editor"),
+                ResourceLocation.fromNamespaceAndPath(IronCoreCommon.MOD_ID, "key_editor"),
                 () ->
                     new MenuType<>(
                         (syncId, inventory) -> new KeyEditorMenu(getType(), syncId, inventory),
