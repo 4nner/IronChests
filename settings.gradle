@@ -24,18 +24,19 @@ stonecutter {
   kotlinController = false
   centralScript = "build.gradle"
 
-  // Node `26.1` builds the latest 26.1.x patch; same pattern for later versions.
+  // Node id is the Stonecutter version; the value is the Minecraft version
+  // it builds.
   // Versions live only in branches (no root-branch nodes, which would only
   // produce junk jars).
-  def mcVersions = ['26.1': '26.1.2', '26.2': '26.2', '26.3': '26.3']
+  def mcVersions = ['1.21.1': '1.21.1', '1.21.4': '1.21.4']
   create('iron-chests') {
-    vcsVersion = '26.3'
+    vcsVersion = '1.21.4'
     branch('common') { versions(mcVersions) }
     branch('fabric') { versions(mcVersions) }
     branch('neoforge') { versions(mcVersions) }
   }
   create('iron-core') {
-    vcsVersion = '26.3'
+    vcsVersion = '1.21.4'
     branch('common') { versions(mcVersions) }
     branch('fabric') { versions(mcVersions) }
     branch('neoforge') { versions(mcVersions) }

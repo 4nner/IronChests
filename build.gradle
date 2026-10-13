@@ -43,8 +43,9 @@ subprojects {
   // Version expansion for loader metadata. afterEvaluate: modules assign
   // `version` in their own scripts, so it must be read late.
   // Per-version values (mc.*) live in the root gradle.properties.
-  // NOTE: match Loom by its short plugin id.
-  plugins.withId("fabric-loom") {
+  // NOTE: match Loom by its short plugin id (fabric-loom-remap on this
+  // branch: the remap variant serves obfuscated versions, i.e. pre-26.1).
+  plugins.withId("fabric-loom-remap") {
     project.afterEvaluate {
       def mcLine = stonecutter.current.project
       tasks.named("processResources").configure {

@@ -30,6 +30,7 @@ loom {
 
 dependencies {
   minecraft "com.mojang:minecraft:${property("mc.${mcNode}.minecraft")}"
+  mappings loom.officialMojangMappings()
 
   implementation libs.fabric.loader
   implementation "net.fabricmc.fabric-api:fabric-api:${property("mc.${mcNode}.fabric_api")}+${property("mc.${mcNode}.minecraft")}"
