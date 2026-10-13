@@ -3,7 +3,6 @@ package com.gathertocraft.ironcore;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -14,8 +13,6 @@ import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.TagValueInput;
-import net.minecraft.world.level.storage.ValueInput;
 
 /**
  * Shift-right-click an {@link UpgradableContainer} to transform it in place.
@@ -86,9 +83,7 @@ public class UpgradeItem extends Item {
 
     BlockEntity newBlockEntity = level.getBlockEntity(blockPos);
     if (newBlockEntity != null) {
-      ValueInput valueInput =
-          TagValueInput.create(ProblemReporter.DISCARDING, level.registryAccess(), oldChestTag);
-      newBlockEntity.loadWithComponents(valueInput);
+      newBlockEntity.loadWithComponents(oldChestTag, level.registryAccess());
       if (newBlockEntity instanceof ResizingContainer resizing) {
         resizing.clampInventoryToCapacity();
       }

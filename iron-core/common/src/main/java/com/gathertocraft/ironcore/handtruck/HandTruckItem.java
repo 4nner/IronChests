@@ -16,7 +16,6 @@ import net.minecraft.nbt.NbtUtils;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.Container;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -31,8 +30,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.Fluids;
-import net.minecraft.world.level.storage.TagValueInput;
-import net.minecraft.world.level.storage.ValueInput;
 
 /**
  * Sneak-right-click a container to lift it onto the truck; right-click the ground to set it back
@@ -166,9 +163,7 @@ public class HandTruckItem extends Item {
     level.sendBlockUpdated(target, oriented, oriented, 3);
     BlockEntity fresh = level.getBlockEntity(target);
     if (fresh != null) {
-      ValueInput input =
-          TagValueInput.create(ProblemReporter.DISCARDING, level.registryAccess(), carried.beTag());
-      fresh.loadWithComponents(input);
+      fresh.loadWithComponents(carried.beTag(), level.registryAccess());
       if (fresh instanceof ResizingContainer resizing) {
         resizing.clampInventoryToCapacity();
       }
