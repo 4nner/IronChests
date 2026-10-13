@@ -4,7 +4,6 @@ import com.gathertocraft.ironchest.blocks.ChestTypes;
 import com.gathertocraft.ironchest.config.ChestRows;
 import com.gathertocraft.ironchest.screenhandlers.ChestScreenHandler;
 import com.gathertocraft.ironcore.InventorySanitizer;
-import com.gathertocraft.ironcore.ItemMigration;
 import com.gathertocraft.ironcore.ResizingContainer;
 import com.gathertocraft.ironcore.TierSpec;
 import com.gathertocraft.ironcore.UpgradableContainer;
@@ -19,13 +18,14 @@ import java.util.UUID;
 import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.Containers;
-import net.minecraft.world.ItemStackWithSlot;
 import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -36,8 +36,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 
 public class GenericChestEntity extends ChestBlockEntity
     implements ResizingContainer, UpgradableContainer, KeyLinkable, WorldlyContainer {
@@ -219,44 +217,34 @@ public class GenericChestEntity extends ChestBlockEntity
   }
 
   @Override
-  protected void loadAdditional(ValueInput input) {
+  protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
     // Vanilla sizes the item list from getContainerSize(); report the largest possible
     // inventory while loading so that shrinking rows keeps every saved stack for the clamp below
     // instead of silently dropping them.
     sizingForLoad = true;
     try {
-      super.loadAdditional(input);
+      super.loadAdditional(tag, registries);
     } finally {
       sizingForLoad = false;
     }
-    if (this.getLootTable() == null) {
-      // Pre-1.21.5 items would otherwise load with enchantments silently stripped.
-      // Repair those slots in place; hand-truck and block-item restores come through here too.
-      // TODO(4.0): remove this repair block with ItemMigration — the conversion window closes.
-      for (ItemStackWithSlot entry : ItemMigration.repairedItems(input, maxCapacity())) {
-        this.setItem(entry.slot(), entry.stack());
-      }
-    }
     this.clampInventoryToCapacity();
     this.lockKeyId = null;
-    input
-        .getString("LockKeyId")
-        .ifPresent(
-            raw -> {
-              try {
-                this.lockKeyId = UUID.fromString(raw);
-              } catch (IllegalArgumentException ignored) {
-                this.lockKeyId = null;
-              }
-            });
+    String raw = tag.getString("LockKeyId");
+    if (!raw.isEmpty()) {
+      try {
+        this.lockKeyId = UUID.fromString(raw);
+      } catch (IllegalArgumentException ignored) {
+        this.lockKeyId = null;
+      }
+    }
   }
 
   @Override
-  protected void saveAdditional(ValueOutput output) {
+  protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
     InventorySanitizer.sanitize(this.getItems());
-    super.saveAdditional(output);
+    super.saveAdditional(tag, registries);
     if (this.lockKeyId != null) {
-      output.putString("LockKeyId", this.lockKeyId.toString());
+      tag.putString("LockKeyId", this.lockKeyId.toString());
     }
   }
 
