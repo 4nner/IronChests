@@ -160,13 +160,7 @@ public enum ChestTypes implements TierSpec {
   }
 
   public BlockEntityType<? extends ChestBlockEntity> getBlockEntityType() {
-    /*? if >=26.2 { */
-    // Plural holder only exists on 26.2+; fully qualified to keep imports contiguous.
-    return this.blockEntityType != null
-        ? this.blockEntityType.get()
-        : net.minecraft.world.level.block.entity.BlockEntityTypes.CHEST;
-    /*?} else */
-    // return this.blockEntityType != null ? this.blockEntityType.get() : BlockEntityType.CHEST;
+    return this.blockEntityType != null ? this.blockEntityType.get() : BlockEntityType.CHEST;
   }
 
   public BlockBehaviour.Properties blockProperties() {
