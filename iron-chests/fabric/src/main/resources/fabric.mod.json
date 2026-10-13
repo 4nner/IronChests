@@ -30,7 +30,7 @@
   "depends": {
     "fabricloader": ">=0.19.5",
     "minecraft": "${minecraft_constraint}",
-    "java": ">=25",
+    "java": ">=21",
     "fabric-api": "*",
     "ironcore": ">=${ironcore_version}"
   }

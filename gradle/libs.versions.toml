@@ -1,5 +1,5 @@
 [versions]
-java = "25"
+java = "21"
 fabric-loader = "0.19.5"
 fabric-loom = "1.18.4"
 junit-jupiter = "5.14.4"
