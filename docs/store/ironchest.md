@@ -37,9 +37,3 @@ Craft a Chest Upgrade and **Shift + Right-Click** a chest to upgrade it to the n
 ## Locks
 
 Craft a Container Key and **Shift + Right-Click** a chest to lock it. Only you, players on the key, and operators can open, break, or upgrade it. Keys hold a trusted list editable at any time; one edit updates every linked chest. Locked chests block hoppers and all other automation.
-
-## Copper golems
-
-Copper golems deposit carried items into any tier. They will only deposit dirt into the Dirt Chest 9000! Deposits can be switched off with `copperGolemInteraction` in `config/ironchest.json`.
-
-![Copper golem](https://raw.githubusercontent.com/4nner/ironchests/main/docs/images/copper-golem.png)

@@ -4,8 +4,7 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "ChestBlockEntityOpenersCounterAccessor",
-    "ChestBlockEntityViewerCountMixin",
-    "CopperGolemInteractionMixin"
+    "ChestBlockEntityViewerCountMixin"
   ],
   "client": [],
   "injectors": {
