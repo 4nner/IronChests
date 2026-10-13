@@ -9,7 +9,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
@@ -156,26 +156,25 @@ public class KeyEditorScreen extends Screen implements MenuAccess<KeyEditorMenu>
   }
 
   @Override
-  public boolean keyPressed(net.minecraft.client.input.KeyEvent event) {
+  public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
     if (this.nameBox != null
         && this.nameBox.isFocused()
-        && (event.key() == InputConstants.KEY_RETURN
-            || event.key() == InputConstants.KEY_NUMPADENTER)) {
+        && (keyCode == InputConstants.KEY_RETURN
+            || keyCode == InputConstants.KEY_NUMPADENTER)) {
       sendAdd();
       return true;
     }
-    return super.keyPressed(event);
+    return super.keyPressed(keyCode, scanCode, modifiers);
   }
 
   @Override
-  public void extractRenderState(
-      GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-    super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+  public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+    super.render(graphics, mouseX, mouseY, partialTick);
     int left = (this.width - 200) / 2;
     int top = layoutTop();
     int visible = visibleRows(top);
-    graphics.centeredText(this.font, this.title, this.width / 2, top + 4, 0xFFFFFFFF);
-    graphics.text(
+    graphics.drawCenteredString(this.font, this.title, this.width / 2, top + 4, 0xFFFFFFFF);
+    graphics.drawString(
         this.font,
         Component.translatable("menu.ironcore.key_editor.hint"),
         left,
@@ -187,7 +186,7 @@ public class KeyEditorScreen extends Screen implements MenuAccess<KeyEditorMenu>
       if (index >= names.size()) {
         break;
       }
-      graphics.text(
+      graphics.drawString(
           this.font,
           Component.literal(names.get(index)),
           left + 4,

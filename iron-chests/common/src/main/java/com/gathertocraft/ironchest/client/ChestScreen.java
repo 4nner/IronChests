@@ -4,9 +4,9 @@ import com.gathertocraft.ironchest.IronChestsCommon;
 import com.gathertocraft.ironchest.screenhandlers.ChestScreenHandler;
 import com.gathertocraft.ironcore.ContainerGuiLayout;
 import com.gathertocraft.ironcore.ContainerGuiLayout.LayoutKind;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
@@ -33,9 +33,8 @@ public class ChestScreen extends AbstractContainerScreen<ChestScreenHandler> {
   }
 
   @Override
-  public void extractBackground(
-      GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-    super.extractBackground(graphics, mouseX, mouseY, partialTick);
+  protected void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+    super.renderBackground(graphics, mouseX, mouseY, partialTick);
     int xo = this.leftPos;
     int yo = this.topPos;
 
@@ -46,14 +45,14 @@ public class ChestScreen extends AbstractContainerScreen<ChestScreenHandler> {
     }
   }
 
-  private void blitVanillaFullPanel(GuiGraphicsExtractor graphics, int xo, int yo) {
+  private void blitVanillaFullPanel(GuiGraphics graphics, int xo, int yo) {
     int bodyHeight = bodyHeight();
     blitVanillaRegion(graphics, xo, yo, this.imageWidth, bodyHeight, 0.0F, 0.0F);
     blitVanillaPlayerFooter(
         graphics, xo, yo + bodyHeight, this.imageWidth, this.imageHeight - bodyHeight);
   }
 
-  private void renderTallVanillaLayout(GuiGraphicsExtractor graphics, int xo, int yo) {
+  private void renderTallVanillaLayout(GuiGraphics graphics, int xo, int yo) {
     int panelWidth = this.imageWidth;
     blitVanillaRegion(graphics, xo, yo, panelWidth, ContainerGuiLayout.TITLE_HEIGHT, 0.0F, 0.0F);
 
@@ -70,7 +69,7 @@ public class ChestScreen extends AbstractContainerScreen<ChestScreenHandler> {
     blitTallPlayerFooter(graphics, xo, yo);
   }
 
-  private void renderWideStripLayout(GuiGraphicsExtractor graphics, int xo, int yo) {
+  private void renderWideStripLayout(GuiGraphics graphics, int xo, int yo) {
     int panelWidth = this.imageWidth;
 
     blitWideStrip(
@@ -96,7 +95,7 @@ public class ChestScreen extends AbstractContainerScreen<ChestScreenHandler> {
   }
 
   private void renderWidePlayerFooter(
-      GuiGraphicsExtractor graphics, int xo, int footerY, int panelWidth) {
+      GuiGraphics graphics, int xo, int footerY, int panelWidth) {
     blitVanillaPlayerFooter(
         graphics,
         playerFooterX(xo),
@@ -112,7 +111,7 @@ public class ChestScreen extends AbstractContainerScreen<ChestScreenHandler> {
         ContainerGuiLayout.WIDE_FOOTER_FRAME_HEIGHT);
   }
 
-  private void blitTallPlayerFooter(GuiGraphicsExtractor graphics, int xo, int yo) {
+  private void blitTallPlayerFooter(GuiGraphics graphics, int xo, int yo) {
     int bodyHeight = bodyHeight();
     blitVanillaPlayerFooter(
         graphics,
@@ -133,20 +132,28 @@ public class ChestScreen extends AbstractContainerScreen<ChestScreenHandler> {
   }
 
   private static void blitWideStrip(
-      GuiGraphicsExtractor graphics,
-      ResourceLocation texture,
-      int x,
-      int y,
-      int width,
-      int height) {
+      GuiGraphics graphics, ResourceLocation texture, int x, int y, int width, int height) {
     graphics.blit(
-        RenderPipelines.GUI_TEXTURED, texture, x, y, 0.0F, 0.0F, width, height, width, height);
+        /*? if >=1.21.2 { */
+        RenderType::guiTextured,
+        /*?} */
+        texture,
+        x,
+        y,
+        0.0F,
+        0.0F,
+        width,
+        height,
+        width,
+        height);
   }
 
   private static void blitVanillaRegion(
-      GuiGraphicsExtractor graphics, int x, int y, int width, int height, float u, float v) {
+      GuiGraphics graphics, int x, int y, int width, int height, float u, float v) {
     graphics.blit(
-        RenderPipelines.GUI_TEXTURED,
+        /*? if >=1.21.2 { */
+        RenderType::guiTextured,
+        /*?} */
         ContainerGuiLayout.VANILLA_BACKGROUND,
         x,
         y,
@@ -159,7 +166,7 @@ public class ChestScreen extends AbstractContainerScreen<ChestScreenHandler> {
   }
 
   private static void blitVanillaPlayerFooter(
-      GuiGraphicsExtractor graphics, int x, int y, int width, int height) {
+      GuiGraphics graphics, int x, int y, int width, int height) {
     blitVanillaRegion(graphics, x, y, width, height, 0.0F, ContainerGuiLayout.PLAYER_PANEL_V);
   }
 }
