@@ -79,11 +79,15 @@ public class ModItems {
   }
 
   private static Item.Properties settings(String name) {
+    /*? if >=1.21.2 { */
     return new Item.Properties()
         .setId(
             ResourceKey.create(
                 Registries.ITEM,
                 ResourceLocation.fromNamespaceAndPath(IronChestsCommon.MOD_ID, name)));
+    /*?} else { */
+    /*return new Item.Properties();
+    *//*?} */
   }
 
   private static Item.Properties blockItemSettings(String name) {

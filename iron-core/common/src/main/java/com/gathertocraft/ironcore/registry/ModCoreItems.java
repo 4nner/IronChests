@@ -55,11 +55,13 @@ public class ModCoreItems {
         () ->
             new KeyItem(
                 new Item.Properties()
+                    /*? if >=1.21.2 { */
                     .setId(
                         ResourceKey.create(
                             Registries.ITEM,
                             ResourceLocation.fromNamespaceAndPath(
                                 IronCoreCommon.MOD_ID, "container_key")))
+                    /*?} */
                     .stacksTo(1)
                     .component(
                         DataComponents.LORE,
@@ -105,10 +107,12 @@ public class ModCoreItems {
 
   private static Item.Properties handTruckSettings(String name, int durability) {
     return new Item.Properties()
+        /*? if >=1.21.2 { */
         .setId(
             ResourceKey.create(
                 Registries.ITEM,
                 ResourceLocation.fromNamespaceAndPath(IronCoreCommon.MOD_ID, name)))
+        /*?} */
         .stacksTo(1)
         .durability(durability);
   }
@@ -116,10 +120,12 @@ public class ModCoreItems {
   private static Item.Properties settings(String name) {
     String tooltipKey = "item." + IronCoreCommon.MOD_ID + "." + name + ".tooltip";
     return new Item.Properties()
+        /*? if >=1.21.2 { */
         .setId(
             ResourceKey.create(
                 Registries.ITEM,
                 ResourceLocation.fromNamespaceAndPath(IronCoreCommon.MOD_ID, name)))
+        /*?} */
         .component(
             DataComponents.LORE,
             new ItemLore(
