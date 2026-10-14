@@ -1,7 +1,7 @@
 [versions]
 java = "21"
 fabric-loader = "0.19.5"
-fabric-loom = "1.18.4"
+fabric-loom = "1.17.21"
 junit-jupiter = "5.14.4"
 junit-platform-launcher = "1.14.4"
 neogradle-moddev = "2.0.147"
