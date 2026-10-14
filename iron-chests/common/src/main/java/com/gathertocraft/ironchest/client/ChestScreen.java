@@ -17,12 +17,9 @@ public class ChestScreen extends AbstractContainerScreen<ChestScreenHandler> {
   private final LayoutKind layoutKind;
 
   public ChestScreen(ChestScreenHandler menu, Inventory inventory, Component title) {
-    super(
-        menu,
-        inventory,
-        title,
-        ContainerGuiLayout.panelWidth(menu.getChestColumns()),
-        ContainerGuiLayout.screenHeight(menu.getChestRows()));
+    super(menu, inventory, title);
+    this.imageWidth = ContainerGuiLayout.panelWidth(menu.getChestColumns());
+    this.imageHeight = ContainerGuiLayout.screenHeight(menu.getChestRows());
     this.containerRows = menu.getChestRows();
     this.containerColumns = menu.getChestColumns();
     this.layoutKind = ContainerGuiLayout.layoutKind(this.containerColumns, this.containerRows);
@@ -33,8 +30,7 @@ public class ChestScreen extends AbstractContainerScreen<ChestScreenHandler> {
   }
 
   @Override
-  protected void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-    super.renderBackground(graphics, mouseX, mouseY, partialTick);
+  protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
     int xo = this.leftPos;
     int yo = this.topPos;
 
@@ -94,8 +90,7 @@ public class ChestScreen extends AbstractContainerScreen<ChestScreenHandler> {
     renderWidePlayerFooter(graphics, xo, yo + bodyHeight(), panelWidth);
   }
 
-  private void renderWidePlayerFooter(
-      GuiGraphics graphics, int xo, int footerY, int panelWidth) {
+  private void renderWidePlayerFooter(GuiGraphics graphics, int xo, int footerY, int panelWidth) {
     blitVanillaPlayerFooter(
         graphics,
         playerFooterX(xo),

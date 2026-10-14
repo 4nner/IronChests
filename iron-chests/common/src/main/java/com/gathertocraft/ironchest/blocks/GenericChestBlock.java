@@ -5,13 +5,11 @@ import com.gathertocraft.ironcore.lock.LockGuards;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.MenuProvider;
-import net.minecraft.world.entity.animal.feline.Cat;
+import net.minecraft.world.entity.animal.Cat;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -33,7 +31,12 @@ public class GenericChestBlock extends ChestBlock {
   private static boolean openUnderSolidBlocks;
 
   public GenericChestBlock(BlockBehaviour.Properties properties, ChestTypes type) {
-    super(type::getBlockEntityType, getOpenSound(type), getCloseSound(type), properties);
+    /*? if >=1.21.2 { */
+    super(type::getBlockEntityType, properties);
+    /*?} else { */
+    /*super(properties, type::getBlockEntityType);
+     */
+    /*?} */
     this.type = type;
   }
 
@@ -85,6 +88,7 @@ public class GenericChestBlock extends ChestBlock {
     return super.useWithoutItem(state, level, pos, player, hit);
   }
 
+  /*? if >=1.21.2 { */
   @Override
   protected InteractionResult useItemOn(
       ItemStack stack,
@@ -103,6 +107,27 @@ public class GenericChestBlock extends ChestBlock {
     }
     return super.useItemOn(stack, state, level, pos, player, hand, hit);
   }
+
+  /*?} else { */
+  // @Override
+  // protected net.minecraft.world.ItemInteractionResult useItemOn(
+  //     ItemStack stack,
+  //     BlockState state,
+  //     Level level,
+  //     BlockPos pos,
+  //     Player player,
+  //     InteractionHand hand,
+  //     BlockHitResult hit) {
+  //   if (stack.getItem() instanceof KeyItem) {
+  //     return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+  //   }
+  //   if (!level.isClientSide() && LockGuards.isLockedFor(level, pos, player)) {
+  //     LockGuards.denyLocked(level, pos, player);
+  //     return net.minecraft.world.ItemInteractionResult.FAIL;
+  //   }
+  //   return super.useItemOn(stack, state, level, pos, player, hand, hit);
+  // }
+  /*?} */
 
   /** Stall survival mining for outsiders. Creative breaks stop at the loader break events. */
   @Override
@@ -133,21 +158,7 @@ public class GenericChestBlock extends ChestBlock {
     return true;
   }
 
-  private static SoundEvent getOpenSound(ChestTypes type) {
-    return usesCopperChestSound(type) ? SoundEvents.COPPER_CHEST_OPEN : SoundEvents.CHEST_OPEN;
-  }
-
-  private static SoundEvent getCloseSound(ChestTypes type) {
-    return usesCopperChestSound(type) ? SoundEvents.COPPER_CHEST_CLOSE : SoundEvents.CHEST_CLOSE;
-  }
-
-  private static boolean usesCopperChestSound(ChestTypes type) {
-    return type == ChestTypes.COPPER
-        || type == ChestTypes.IRON
-        || type == ChestTypes.GOLD
-        || type == ChestTypes.NETHERITE;
-  }
-
+  /*? if >=1.21.2 { */
   @Override
   protected BlockState updateShape(
       BlockState state,
@@ -162,4 +173,16 @@ public class GenericChestBlock extends ChestBlock {
             state, level, tickView, pos, direction, neighborPos, neighborState, random)
         .setValue(TYPE, ChestType.SINGLE);
   }
+  /*?} else { */
+  // protected BlockState updateShape(
+  //     BlockState state,
+  //     Direction direction,
+  //     BlockState neighborState,
+  //     net.minecraft.world.level.LevelAccessor level,
+  //     BlockPos pos,
+  //     BlockPos neighborPos) {
+  //   return super.updateShape(state, direction, neighborState, level, pos, neighborPos)
+  //       .setValue(TYPE, ChestType.SINGLE);
+  // }
+  /*?} */
 }

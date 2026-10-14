@@ -1,5 +1,6 @@
 package com.gathertocraft.ironcore.handtruck;
 
+import com.gathertocraft.ironcore.InteractionResults;
 import com.gathertocraft.ironcore.ResizingContainer;
 import com.gathertocraft.ironcore.config.CoreConfig;
 import com.gathertocraft.ironcore.lock.LockGuards;
@@ -17,7 +18,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Container;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -104,7 +107,7 @@ public class HandTruckItem extends Item {
       return InteractionResult.FAIL;
     }
     if (deny != HandTruckSupport.Deny.ALLOW) {
-      player.sendOverlayMessage(Component.translatable(denyKey(deny)));
+      player.displayClientMessage(Component.translatable(denyKey(deny)), true);
       return InteractionResult.FAIL;
     }
 
@@ -125,7 +128,7 @@ public class HandTruckItem extends Item {
 
     stack.set(
         ModDataComponents.carriedBlock(), new CarriedBlock(blockId, stateTag, beTag, spawner));
-    return InteractionResult.SUCCESS_SERVER;
+    return InteractionResults.serverSuccess();
   }
 
   private static InteractionResult place(
@@ -141,7 +144,8 @@ public class HandTruckItem extends Item {
             : clicked.relative(context.getClickedFace());
     if (!level.mayInteract(player, target)
         || !level.getBlockState(target).canBeReplaced(placeContext)) {
-      player.sendOverlayMessage(Component.translatable("message.ironcore.hand_truck.no_room"));
+      player.displayClientMessage(
+          Component.translatable("message.ironcore.hand_truck.no_room"), true);
       return InteractionResult.FAIL;
     }
 
@@ -155,7 +159,8 @@ public class HandTruckItem extends Item {
     }
     BlockState oriented = orient(stored, player, level, target);
     if (!oriented.canSurvive(level, target)) {
-      player.sendOverlayMessage(Component.translatable("message.ironcore.hand_truck.no_room"));
+      player.displayClientMessage(
+          Component.translatable("message.ironcore.hand_truck.no_room"), true);
       return InteractionResult.FAIL;
     }
 
@@ -179,9 +184,13 @@ public class HandTruckItem extends Item {
 
     stack.remove(ModDataComponents.carriedBlock());
     if (!player.getAbilities().instabuild) {
-      stack.hurtAndBreak(HandTruckSupport.moveCost(carried), player, context.getHand());
+      EquipmentSlot slot =
+          context.getHand() == InteractionHand.MAIN_HAND
+              ? EquipmentSlot.MAINHAND
+              : EquipmentSlot.OFFHAND;
+      stack.hurtAndBreak(HandTruckSupport.moveCost(carried), player, slot);
     }
-    return InteractionResult.SUCCESS_SERVER;
+    return InteractionResults.serverSuccess();
   }
 
   /** Keeps the lifted facing but turns horizontal facings toward the placer's view. */
@@ -226,9 +235,12 @@ public class HandTruckItem extends Item {
           Component.translatable("tooltip.ironcore.hand_truck.empty")
               .withStyle(ChatFormatting.GRAY));
     } else {
-      Block block = BuiltInRegistries.BLOCK.getValue(carried.blockId());
+      ResourceLocation carriedId = carried.blockId();
       lines.add(
-          Component.translatable("tooltip.ironcore.hand_truck.carrying", block.getName())
+          Component.translatable(
+                  "tooltip.ironcore.hand_truck.carrying",
+                  Component.translatable(
+                      "block." + carriedId.getNamespace() + "." + carriedId.getPath()))
               .withStyle(ChatFormatting.GOLD));
     }
     if (stack.getItem() instanceof HandTruckItem truck && truck.enhanced) {

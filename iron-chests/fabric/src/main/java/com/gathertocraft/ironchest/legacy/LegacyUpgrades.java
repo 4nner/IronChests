@@ -60,7 +60,11 @@ public final class LegacyUpgrades {
       LegacyUpgradeItem item =
           new LegacyUpgradeItem(
               entry.getValue(),
+              /*? if >=1.21.2 { */
               new Item.Properties().setId(ResourceKey.create(Registries.ITEM, identifier)));
+      /*?} else { */
+      // new Item.Properties());
+      /*?} */
       Registry.register(BuiltInRegistries.ITEM, identifier, item);
     }
   }

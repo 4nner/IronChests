@@ -19,6 +19,7 @@ base {
 dependencies {
   minecraft "com.mojang:minecraft:${property("mc.${mcNode}.minecraft")}"
   mappings loom.officialMojangMappings()
+  implementation "org.jspecify:jspecify:1.0.0"
 
   implementation(project(":iron-core:common:${mcNode}"))
 

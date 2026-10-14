@@ -28,7 +28,7 @@ public final class HandTruckEffects {
     if (carriesLoadedTruck(player)) {
       player.addEffect(
           new MobEffectInstance(
-              MobEffects.SLOWNESS, SLOW_DURATION_TICKS, SLOWNESS_II, false, false, true));
+              MobEffects.MOVEMENT_SLOWDOWN, SLOW_DURATION_TICKS, SLOWNESS_II, false, false, true));
     }
     ejectFromForeignContainers(player);
   }
@@ -70,8 +70,8 @@ public final class HandTruckEffects {
       ejected = true;
     }
     if (ejected) {
-      player.sendOverlayMessage(
-          Component.translatable("message.ironcore.hand_truck.not_in_containers"));
+      player.displayClientMessage(
+          Component.translatable("message.ironcore.hand_truck.not_in_containers"), true);
     }
   }
 }

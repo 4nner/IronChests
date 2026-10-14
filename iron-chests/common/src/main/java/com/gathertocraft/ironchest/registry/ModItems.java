@@ -87,10 +87,16 @@ public class ModItems {
                 ResourceLocation.fromNamespaceAndPath(IronChestsCommon.MOD_ID, name)));
     /*?} else { */
     /*return new Item.Properties();
-    *//*?} */
+     */
+    /*?} */
   }
 
   private static Item.Properties blockItemSettings(String name) {
-    return settings(name).useBlockDescriptionPrefix();
+    Item.Properties properties = settings(name);
+    // Pre-1.21.2 block items use block.* names by default; the opt-in only exists on 1.21.2+.
+    /*? if >=1.21.2 { */
+    properties = properties.useBlockDescriptionPrefix();
+    /*?} */
+    return properties;
   }
 }

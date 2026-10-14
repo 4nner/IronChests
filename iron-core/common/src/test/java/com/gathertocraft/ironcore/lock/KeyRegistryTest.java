@@ -16,7 +16,7 @@ class KeyRegistryTest {
 
   @Test
   void trustRejectsOwnerDuplicatesAndUntrustRemoves() {
-    KeyRegistry registry = KeyRegistry.TYPE.constructor().get();
+    KeyRegistry registry = new KeyRegistry();
     KeyRegistry.Entry entry = registry.create(UUID.randomUUID(), OWNER, "Owner");
 
     assertFalse(registry.trust(entry, OWNER, "Owner"));
@@ -31,7 +31,7 @@ class KeyRegistryTest {
 
   @Test
   void codesAreUniqueAndMonotonic() {
-    KeyRegistry registry = KeyRegistry.TYPE.constructor().get();
+    KeyRegistry registry = new KeyRegistry();
     int first = registry.create(UUID.randomUUID(), OWNER, "Owner").code();
     int second = registry.create(UUID.randomUUID(), OWNER, "Owner").code();
     assertEquals(1, first);
@@ -40,15 +40,16 @@ class KeyRegistryTest {
 
   @Test
   void codecRoundTripPreservesEntries() {
-    KeyRegistry registry = KeyRegistry.TYPE.constructor().get();
+    KeyRegistry registry = new KeyRegistry();
     UUID id = UUID.randomUUID();
     KeyRegistry.Entry created = registry.create(id, OWNER, "Owner");
     registry.rename(created, "Master Key");
     registry.trust(created, FRIEND, "Friend");
 
     CompoundTag encoded =
-        (CompoundTag) KeyRegistry.TYPE.codec().encodeStart(NbtOps.INSTANCE, registry).getOrThrow();
-    KeyRegistry decoded = KeyRegistry.TYPE.codec().parse(NbtOps.INSTANCE, encoded).getOrThrow();
+        (CompoundTag)
+            KeyRegistry.CODEC.encodeStart(NbtOps.INSTANCE, registry).result().orElseThrow();
+    KeyRegistry decoded = KeyRegistry.CODEC.parse(NbtOps.INSTANCE, encoded).result().orElseThrow();
 
     KeyRegistry.Entry entry = decoded.get(id);
     assertEquals("Master Key", entry.name());

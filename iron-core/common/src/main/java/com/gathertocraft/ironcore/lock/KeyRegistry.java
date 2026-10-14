@@ -10,13 +10,14 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.UUIDUtil;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtOps;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.datafix.DataFixTypes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.saveddata.SavedData;
-import net.minecraft.world.level.saveddata.SavedDataType;
 
 /**
  * Server-side source of truth for Container Key links. Each physical key carries a key id; locked
@@ -51,7 +52,7 @@ public final class KeyRegistry extends SavedData {
                       TrustedLine.CODEC.listOf().fieldOf("trusted").forGetter(Entry::trustedLines))
                   .apply(instance, Entry::fromCodec));
 
-  private static final Codec<KeyRegistry> CODEC =
+  static final Codec<KeyRegistry> CODEC =
       RecordCodecBuilder.create(
           instance ->
               instance
@@ -60,15 +61,40 @@ public final class KeyRegistry extends SavedData {
                       ENTRY_CODEC.listOf().fieldOf("keys").forGetter(KeyRegistry::entryList))
                   .apply(instance, KeyRegistry::fromCodec));
 
-  public static final SavedDataType<KeyRegistry> TYPE =
-      new SavedDataType<>(
-          ResourceLocation.fromNamespaceAndPath(IronCoreCommon.MOD_ID, "key_registry"),
-          KeyRegistry::new,
-          CODEC,
-          // No dedicated fixer exists for mod data; command storage treats its content as an
-          // opaque blob, which is the closest inert match. Rules only run across version bumps,
-          // and vanilla fixers tolerate absent fields.
-          DataFixTypes.SAVED_DATA_COMMAND_STORAGE);
+  private static final String STORAGE_ID = IronCoreCommon.MOD_ID + "_key_registry";
+
+  /** Server-global instance; call only with a live server. */
+  public static KeyRegistry get(MinecraftServer server) {
+    return server
+        .overworld()
+        .getDataStorage()
+        .computeIfAbsent(
+            new SavedData.Factory<>(
+                KeyRegistry::new,
+                KeyRegistry::load,
+                // No dedicated fixer exists for mod data; command storage treats its content as an
+                // opaque blob, which is the closest inert match.
+                DataFixTypes.SAVED_DATA_COMMAND_STORAGE),
+            STORAGE_ID);
+  }
+
+  private static KeyRegistry load(CompoundTag tag, HolderLookup.Provider registries) {
+    return CODEC
+        .parse(registries.createSerializationContext(NbtOps.INSTANCE), tag)
+        .result()
+        .orElseGet(KeyRegistry::new);
+  }
+
+  @Override
+  public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
+    tag.merge(
+        (CompoundTag)
+            CODEC
+                .encodeStart(registries.createSerializationContext(NbtOps.INSTANCE), this)
+                .result()
+                .orElseThrow());
+    return tag;
+  }
 
   /** One key's live access list. Mutate only through {@link KeyRegistry} so saves stay dirty. */
   public static final class Entry {
@@ -168,11 +194,6 @@ public final class KeyRegistry extends SavedData {
 
   private List<Entry> entryList() {
     return new ArrayList<>(entries.values());
-  }
-
-  /** Server-global instance; call only with a live server. */
-  public static KeyRegistry get(MinecraftServer server) {
-    return server.overworld().getDataStorage().computeIfAbsent(TYPE);
   }
 
   public Entry get(UUID id) {

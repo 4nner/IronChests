@@ -122,7 +122,13 @@ public final class NeoForgePlatformRegistry implements PlatformRegistry {
   @Override
   public <T extends BlockEntity> BlockEntityType<T> blockEntityType(
       BiFunction<BlockPos, BlockState, T> factory, Block... validBlocks) {
+    /*? if >=1.21.2 { */
     return new BlockEntityType<>((pos, state) -> factory.apply(pos, state), Set.of(validBlocks));
+    /*?} else { */
+    // return BlockEntityType.Builder.of(
+    //         (pos, state) -> factory.apply(pos, state), validBlocks)
+    //     .build(null);
+    /*?} */
   }
 
   @Override

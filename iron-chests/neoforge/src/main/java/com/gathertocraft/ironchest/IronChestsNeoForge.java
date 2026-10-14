@@ -8,7 +8,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
+import net.neoforged.neoforge.event.level.BlockEvent;
 
 @Mod(IronChestsCommon.MOD_ID)
 public class IronChestsNeoForge {
@@ -17,7 +17,7 @@ public class IronChestsNeoForge {
     ((NeoForgePlatformRegistry) Platforms.registry()).init(IronChestsCommon.MOD_ID, modBus);
     IronChestsCommon.init(FMLPaths.CONFIGDIR.get());
     NeoForge.EVENT_BUS.addListener(
-        (BreakBlockEvent event) -> {
+        (BlockEvent.BreakEvent event) -> {
           if (event.getLevel() instanceof Level level
               && LockGuards.isLockedFor(level, event.getPos(), event.getPlayer())) {
             event.setCanceled(true);

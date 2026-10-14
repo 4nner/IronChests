@@ -1,5 +1,6 @@
 package com.gathertocraft.ironcore.lock;
 
+import com.gathertocraft.ironcore.InteractionResults;
 import com.gathertocraft.ironcore.config.CoreConfig;
 import com.gathertocraft.ironcore.registry.ModDataComponents;
 import java.util.List;
@@ -121,8 +122,8 @@ public class KeyItem extends Item {
       return InteractionResult.PASS;
     }
     if (!CoreConfig.locksEnabled()) {
-      player.sendOverlayMessage(Component.translatable("message.ironcore.locks_disabled"));
-      return InteractionResult.SUCCESS_SERVER;
+      player.displayClientMessage(Component.translatable("message.ironcore.locks_disabled"), true);
+      return InteractionResults.serverSuccess();
     }
     BlockEntity entity = level.getBlockEntity(context.getClickedPos());
     if (!(entity instanceof KeyLinkable target)) {
@@ -144,20 +145,20 @@ public class KeyItem extends Item {
       target.link(entry.id());
       level.playSound(
           null, context.getClickedPos(), SoundEvents.CHEST_LOCKED, SoundSource.BLOCKS, 1.0F, 1.0F);
-      player.sendOverlayMessage(Component.translatable("message.ironcore.locked_by_you"));
-      return InteractionResult.SUCCESS_SERVER;
+      player.displayClientMessage(Component.translatable("message.ironcore.locked_by_you"), true);
+      return InteractionResults.serverSuccess();
     }
 
     KeyRegistry.Entry entry =
         target.getLockKeyId() == null ? null : KeyRegistry.get(server).get(target.getLockKeyId());
     if (entry == null || !entry.canConfigure(player)) {
       String owner = entry != null && !entry.ownerName().isEmpty() ? entry.ownerName() : "???";
-      player.sendOverlayMessage(
-          Component.translatable("message.ironcore.locked_by", owner)
-              .withStyle(ChatFormatting.RED));
+      player.displayClientMessage(
+          Component.translatable("message.ironcore.locked_by", owner).withStyle(ChatFormatting.RED),
+          true);
       level.playSound(
           null, context.getClickedPos(), SoundEvents.CHEST_LOCKED, SoundSource.BLOCKS, 1.0F, 0.6F);
-      return InteractionResult.SUCCESS_SERVER;
+      return InteractionResults.serverSuccess();
     }
 
     if (player.isSecondaryUseActive()) {
@@ -171,8 +172,8 @@ public class KeyItem extends Item {
             SoundSource.BLOCKS,
             0.8F,
             1.2F);
-        player.sendOverlayMessage(Component.translatable("message.ironcore.unlocked"));
-        return InteractionResult.SUCCESS_SERVER;
+        player.displayClientMessage(Component.translatable("message.ironcore.unlocked"), true);
+        return InteractionResults.serverSuccess();
       }
       KeyRegistry.Entry next = ensureEntry(context.getItemInHand(), player);
       if (next == null) {
@@ -181,29 +182,46 @@ public class KeyItem extends Item {
       target.link(next.id());
       level.playSound(
           null, context.getClickedPos(), SoundEvents.CHEST_LOCKED, SoundSource.BLOCKS, 1.0F, 1.0F);
-      player.sendOverlayMessage(
-          Component.translatable("message.ironcore.relinked", keyDisplayName(next), next.code()));
+      player.displayClientMessage(
+          Component.translatable("message.ironcore.relinked", keyDisplayName(next), next.code()),
+          true);
       if (!target.isAuthorized(player)) {
-        player.sendSystemMessage(
-            Component.translatable("message.ironcore.relink_warning")
-                .withStyle(ChatFormatting.RED));
+        player.displayClientMessage(
+            Component.translatable("message.ironcore.relink_warning").withStyle(ChatFormatting.RED),
+            false);
       }
-      return InteractionResult.SUCCESS_SERVER;
+      return InteractionResults.serverSuccess();
     }
 
     openChestEditor(player, target, context.getHand());
-    return InteractionResult.SUCCESS_SERVER;
+    return InteractionResults.serverSuccess();
   }
 
   /** Air right-click opens the held key's editor. Block aims route to {@link #useOn} instead. */
+  /*? if >=1.21.2 { */
   @Override
   public InteractionResult use(Level level, Player player, InteractionHand hand) {
+    return useKey(level, player, hand, player.getItemInHand(hand));
+  }
+
+  /*?} else { */
+  // @Override
+  // public net.minecraft.world.InteractionResultHolder<ItemStack> use(
+  //     Level level, Player player, InteractionHand hand) {
+  //   ItemStack stack = player.getItemInHand(hand);
+  //   return new net.minecraft.world.InteractionResultHolder<>(
+  //       useKey(level, player, hand, stack), stack);
+  // }
+  /*?} */
+
+  private InteractionResult useKey(
+      Level level, Player player, InteractionHand hand, ItemStack stack) {
     if (level.isClientSide()) {
       return InteractionResult.SUCCESS;
     }
     if (!CoreConfig.locksEnabled()) {
-      player.sendOverlayMessage(Component.translatable("message.ironcore.locks_disabled"));
-      return InteractionResult.SUCCESS_SERVER;
+      player.displayClientMessage(Component.translatable("message.ironcore.locks_disabled"), true);
+      return InteractionResults.serverSuccess();
     }
     // pick() returns a BlockHitResult even for a miss (typed MISS): test the hit type, not the
     // class, or every air-click is silently swallowed.
@@ -211,12 +229,11 @@ public class KeyItem extends Item {
     if (hit.getType() == HitResult.Type.BLOCK) {
       return InteractionResult.PASS;
     }
-    ItemStack stack = player.getItemInHand(hand);
     if (!(stack.getItem() instanceof KeyItem)) {
       return InteractionResult.PASS;
     }
     openEditor(player, hand);
-    return InteractionResult.SUCCESS_SERVER;
+    return InteractionResults.serverSuccess();
   }
 
   /** Editor for the held key. Only its owner (or an OP) may open it. */
@@ -230,8 +247,9 @@ public class KeyItem extends Item {
       return;
     }
     if (!entry.canConfigure(serverPlayer)) {
-      serverPlayer.sendOverlayMessage(
-          Component.translatable("message.ironcore.key_not_yours").withStyle(ChatFormatting.RED));
+      serverPlayer.displayClientMessage(
+          Component.translatable("message.ironcore.key_not_yours").withStyle(ChatFormatting.RED),
+          true);
       return;
     }
     openEntryEditor(serverPlayer, entry.id());
@@ -273,9 +291,9 @@ public class KeyItem extends Item {
     }
     UUID entryId = target.getLockKeyId();
     if (entryId == null) {
-      serverPlayer.sendOverlayMessage(
-          Component.translatable("message.ironcore.locked_by", "???")
-              .withStyle(ChatFormatting.RED));
+      serverPlayer.displayClientMessage(
+          Component.translatable("message.ironcore.locked_by", "???").withStyle(ChatFormatting.RED),
+          true);
       return;
     }
     refreshEntryName(serverPlayer, entryId);

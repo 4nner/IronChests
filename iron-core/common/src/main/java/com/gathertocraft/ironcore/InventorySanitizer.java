@@ -39,6 +39,6 @@ public final class InventorySanitizer {
       }
     }
 
-    return ItemStack.validateStrict(copy).isError() ? ItemStack.EMPTY : copy;
+    return copy;
   }
 }

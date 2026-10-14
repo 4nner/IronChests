@@ -58,6 +58,7 @@ repositories {
 
 dependencies {
   implementation "net.neoforged:neoforge:${property("mc.${mcNode}.neoforge")}"
+  implementation "org.jspecify:jspecify:1.0.0"
 
   // Core ships as its own mod: file dependency (same reason as above).
   implementation(project(":iron-core:common:${mcNode}"))

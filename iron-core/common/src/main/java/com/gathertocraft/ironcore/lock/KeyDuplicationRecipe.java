@@ -1,15 +1,10 @@
 package com.gathertocraft.ironcore.lock;
 
-import com.mojang.serialization.MapCodec;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CustomRecipe;
-import net.minecraft.world.item.crafting.PlacementInfo;
-import net.minecraft.world.item.crafting.RecipeBookCategories;
-import net.minecraft.world.item.crafting.RecipeBookCategory;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.Level;
 
@@ -18,22 +13,24 @@ import net.minecraft.world.level.Level;
  * so different ids cannot merge by accident.
  */
 public class KeyDuplicationRecipe extends CustomRecipe {
-  public static final MapCodec<KeyDuplicationRecipe> MAP_CODEC =
-      MapCodec.unit(KeyDuplicationRecipe::new);
-  public static final StreamCodec<RegistryFriendlyByteBuf, KeyDuplicationRecipe> STREAM_CODEC =
-      new StreamCodec<>() {
-        @Override
-        public void encode(RegistryFriendlyByteBuf buf, KeyDuplicationRecipe recipe) {}
+  /*? if >=1.21.2 { */
+  public static final net.minecraft.world.item.crafting.CustomRecipe.Serializer<
+          KeyDuplicationRecipe>
+      SERIALIZER =
+          new net.minecraft.world.item.crafting.CustomRecipe.Serializer<>(
+              KeyDuplicationRecipe::new);
 
-        @Override
-        public KeyDuplicationRecipe decode(RegistryFriendlyByteBuf buf) {
-          return new KeyDuplicationRecipe();
-        }
-      };
-  public static final RecipeSerializer<KeyDuplicationRecipe> SERIALIZER =
-      new RecipeSerializer<>(MAP_CODEC, STREAM_CODEC);
+  /*?} else { */
+  // public static final
+  // net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer<KeyDuplicationRecipe>
+  //     SERIALIZER =
+  //         new net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer<>(
+  //             KeyDuplicationRecipe::new);
+  /*?} */
 
-  public KeyDuplicationRecipe() {}
+  public KeyDuplicationRecipe(CraftingBookCategory category) {
+    super(category);
+  }
 
   @Override
   public boolean matches(CraftingInput input, Level level) {
@@ -41,7 +38,7 @@ public class KeyDuplicationRecipe extends CustomRecipe {
   }
 
   @Override
-  public ItemStack assemble(CraftingInput input) {
+  public ItemStack assemble(CraftingInput input, HolderLookup.Provider registries) {
     ItemStack keyed = keyed(input);
     if (keyed == null) {
       return ItemStack.EMPTY;
@@ -74,35 +71,25 @@ public class KeyDuplicationRecipe extends CustomRecipe {
     return blank ? keyed : null;
   }
 
+  /*? if <1.21.2 { */
+  // @Override
+  // public boolean canCraftInDimensions(int width, int height) {
+  //   return width * height >= 2;
+  // }
+  /*?} */
+
+  /*? if >=1.21.2 { */
   @Override
-  public boolean isSpecial() {
-    return true;
+  public net.minecraft.world.item.crafting.PlacementInfo placementInfo() {
+    return net.minecraft.world.item.crafting.PlacementInfo.NOT_PLACEABLE;
   }
 
   @Override
-  public boolean showNotification() {
-    return true;
+  public net.minecraft.world.item.crafting.RecipeBookCategory recipeBookCategory() {
+    return net.minecraft.world.item.crafting.RecipeBookCategories.CRAFTING_MISC;
   }
 
-  @Override
-  public String group() {
-    return "";
-  }
-
-  @Override
-  public CraftingBookCategory category() {
-    return CraftingBookCategory.MISC;
-  }
-
-  @Override
-  public RecipeBookCategory recipeBookCategory() {
-    return RecipeBookCategories.CRAFTING_MISC;
-  }
-
-  @Override
-  public PlacementInfo placementInfo() {
-    return PlacementInfo.NOT_PLACEABLE;
-  }
+  /*?} */
 
   @Override
   public RecipeSerializer<KeyDuplicationRecipe> getSerializer() {

@@ -4,7 +4,6 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.google.gson.JsonSyntaxException;
-import com.google.gson.Strictness;
 import com.google.gson.stream.JsonReader;
 import java.io.IOException;
 import java.io.StringReader;
@@ -249,6 +248,7 @@ public final class JsonConfig {
   }
 
   /** Leniently reads the top-level object, recording a warning and returning null on failure. */
+  @SuppressWarnings("deprecation") // setLenient: Gson 2.10 on 1.21.1 predates Strictness.
   private static JsonObject readObject(String text, List<String> warnings) {
     if (text == null || text.isBlank()) {
       warnings.add("Config is empty; using defaults.");
@@ -256,7 +256,7 @@ public final class JsonConfig {
     }
     try {
       JsonReader reader = new JsonReader(new StringReader(text));
-      reader.setStrictness(Strictness.LENIENT);
+      reader.setLenient(true);
       JsonElement parsed = JsonParser.parseReader(reader);
       if (!parsed.isJsonObject()) {
         warnings.add("Config is not a JSON object; using defaults.");

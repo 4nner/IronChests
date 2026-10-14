@@ -42,8 +42,9 @@ public final class LockGuards {
         }
       }
     }
-    player.sendOverlayMessage(
-        Component.translatable("message.ironcore.locked_by", owner).withStyle(ChatFormatting.RED));
+    player.displayClientMessage(
+        Component.translatable("message.ironcore.locked_by", owner).withStyle(ChatFormatting.RED),
+        true);
     level.playSound(null, pos, SoundEvents.CHEST_LOCKED, SoundSource.BLOCKS, 1.0F, 0.6F);
   }
 }

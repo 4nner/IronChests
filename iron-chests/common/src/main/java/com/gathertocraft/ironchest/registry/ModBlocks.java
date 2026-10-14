@@ -30,10 +30,14 @@ public class ModBlocks {
   }
 
   private static BlockBehaviour.Properties blockProperties(ChestTypes type) {
-    return type.blockProperties()
-        .setId(
+    BlockBehaviour.Properties properties = type.blockProperties();
+    /*? if >=1.21.2 { */
+    properties =
+        properties.setId(
             ResourceKey.create(
                 Registries.BLOCK,
                 ResourceLocation.fromNamespaceAndPath(IronChestsCommon.MOD_ID, type.registryId)));
+    /*?} */
+    return properties;
   }
 }

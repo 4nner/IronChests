@@ -12,11 +12,10 @@ public class IronCore implements ModInitializer {
   @Override
   public void onInitialize() {
     IronCoreCommon.init(FabricLoader.getInstance().getConfigDir());
-    PayloadTypeRegistry.serverboundPlay()
-        .register(KeyEditorPayloads.Add.TYPE, KeyEditorPayloads.Add.CODEC);
-    PayloadTypeRegistry.serverboundPlay()
+    PayloadTypeRegistry.playC2S().register(KeyEditorPayloads.Add.TYPE, KeyEditorPayloads.Add.CODEC);
+    PayloadTypeRegistry.playC2S()
         .register(KeyEditorPayloads.Remove.TYPE, KeyEditorPayloads.Remove.CODEC);
-    PayloadTypeRegistry.clientboundPlay()
+    PayloadTypeRegistry.playS2C()
         .register(KeyEditorPayloads.Sync.TYPE, KeyEditorPayloads.Sync.CODEC);
     ServerPlayNetworking.registerGlobalReceiver(
         KeyEditorPayloads.Add.TYPE,

@@ -7,8 +7,8 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.model.ChestModel;
 import net.minecraft.client.model.geom.ModelLayers;
+import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.Sheets;
@@ -28,15 +28,32 @@ import net.minecraft.world.level.block.entity.LidBlockEntity;
  *
  * <p>Iron chests never form doubles (placement and neighbor updates force {@code SINGLE}), so the
  * vanilla double-chest path is skipped: lid openness comes straight from {@link
- * LidBlockEntity#getOpenNess(float)} with vanilla's easing curve.
+ * LidBlockEntity#getOpenNess(float)} with vanilla's easing curve. The chest body API changed in
+ * 1.21.2 ({@code ChestModel} replaced the raw {@code ModelPart} trio), so each line renders
+ * through its own model type.
  */
 public class ChestEntityRenderer<T extends BlockEntity & LidBlockEntity> extends ChestRenderer<T> {
-  private final ChestModel singleModel;
+  /*? if >=1.21.2 { */
+  private final net.minecraft.client.model.ChestModel singleModel;
 
   public ChestEntityRenderer(BlockEntityRendererProvider.Context context) {
     super(context);
-    this.singleModel = new ChestModel(context.bakeLayer(ModelLayers.CHEST));
+    this.singleModel =
+        new net.minecraft.client.model.ChestModel(context.bakeLayer(ModelLayers.CHEST));
   }
+  /*?} else { */
+  // private final ModelPart singleBottom;
+  // private final ModelPart singleLid;
+  // private final ModelPart singleLock;
+  //
+  // public ChestEntityRenderer(BlockEntityRendererProvider.Context context) {
+  //   super(context);
+  //   ModelPart root = context.bakeLayer(ModelLayers.CHEST);
+  //   this.singleBottom = root.getChild("bottom");
+  //   this.singleLid = root.getChild("lid");
+  //   this.singleLock = root.getChild("lock");
+  // }
+  /*?} */
 
   @Override
   public void render(
@@ -63,8 +80,16 @@ public class ChestEntityRenderer<T extends BlockEntity & LidBlockEntity> extends
       openness = 1.0F - openness;
       openness = 1.0F - openness * openness * openness;
       VertexConsumer vertexConsumer = material.buffer(bufferSource, RenderType::entityCutout);
+      /*? if >=1.21.2 { */
       this.singleModel.setupAnim(openness);
       this.singleModel.renderToBuffer(poseStack, vertexConsumer, packedLight, packedOverlay);
+      /*?} else { */
+      // this.singleBottom.render(poseStack, vertexConsumer, packedLight, packedOverlay);
+      // this.singleLid.xRot = -(openness * (float) (Math.PI / 2.0F));
+      // this.singleLock.xRot = this.singleLid.xRot;
+      // this.singleLid.render(poseStack, vertexConsumer, packedLight, packedOverlay);
+      // this.singleLock.render(poseStack, vertexConsumer, packedLight, packedOverlay);
+      /*?} */
       poseStack.popPose();
     }
     if (blockEntity instanceof CrystalChestEntity crystal) {

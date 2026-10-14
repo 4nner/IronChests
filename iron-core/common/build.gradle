@@ -20,6 +20,7 @@ dependencies {
   minecraft "com.mojang:minecraft:${property("mc.${mcNode}.minecraft")}"
   mappings loom.officialMojangMappings()
   implementation "com.google.code.gson:gson:${property("mc.${mcNode}.gson")}"
+  implementation "org.jspecify:jspecify:1.0.0"
   testImplementation libs.junit.jupiter
   testRuntimeOnly libs.junit.platform.launcher
 }
