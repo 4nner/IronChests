@@ -3,8 +3,7 @@
   "package": "com.gathertocraft.ironchest.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "ChestBlockEntityOpenersCounterAccessor",
-    "ChestBlockEntityViewerCountMixin"
+    "ChestBlockEntityCounterMixin"
   ],
   "client": [],
   "injectors": {
