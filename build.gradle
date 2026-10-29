@@ -61,6 +61,20 @@ subprojects {
           expand "version": version, "ironcore_version": ironcoreVersion, "minecraft_constraint": mcConstraint
         }
 
+        // 1.21.1 ingredients are objects (`{"item": ...}` / `{"tag": ...}`); bare
+        // strings only parse on 1.21.2+. Authored files stay bare strings (the form
+        // 1.21.2+ accepts), so expand them here for 1.21.1 only.
+        if (stonecutter.current.parsed.matches('<1.21.2')) {
+          filesMatching("**/recipe/*.json") {
+            filter { String line ->
+              line.replaceAll(/"([A-Za-z])": "#([^"]+)"/, '"$1": {"tag": "$2"}')
+                  .replaceAll(/"([A-Za-z])": "([^"#][^"]*)"/, '"$1": {"item": "$2"}')
+                  .replaceAll(/"(template|base|addition)": "#([^"]+)"/, '"$1": {"tag": "$2"}')
+                  .replaceAll(/"(template|base|addition)": "([^"#][^"]*)"/, '"$1": {"item": "$2"}')
+            }
+          }
+        }
+
         // Below 26.3 the trigger key is `recipe`, not `recipes`.
         if (stonecutter.current.parsed.matches('<26.3')) {
           filesMatching("**/advancement/recipes/*.json") {
@@ -87,6 +101,20 @@ subprojects {
 
         filesMatching("META-INF/neoforge.mods.toml") {
           expand "ironchest_version": version, "ironcore_version": ironcoreVersion, "minecraft_range": mcRange, "neoforge_range": nfRange
+        }
+
+        // 1.21.1 ingredients are objects (`{"item": ...}` / `{"tag": ...}`); bare
+        // strings only parse on 1.21.2+. Authored files stay bare strings (the form
+        // 1.21.2+ accepts), so expand them here for 1.21.1 only.
+        if (stonecutter.current.parsed.matches('<1.21.2')) {
+          filesMatching("**/recipe/*.json") {
+            filter { String line ->
+              line.replaceAll(/"([A-Za-z])": "#([^"]+)"/, '"$1": {"tag": "$2"}')
+                  .replaceAll(/"([A-Za-z])": "([^"#][^"]*)"/, '"$1": {"item": "$2"}')
+                  .replaceAll(/"(template|base|addition)": "#([^"]+)"/, '"$1": {"tag": "$2"}')
+                  .replaceAll(/"(template|base|addition)": "([^"#][^"]*)"/, '"$1": {"item": "$2"}')
+            }
+          }
         }
 
         // Below 26.3 the trigger key is `recipe`, not `recipes`.
