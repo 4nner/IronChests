@@ -25,6 +25,13 @@ Install **both** jars. Iron Chests will not run without Iron Core Utilities.
 
 Supports Minecraft 26.x and requires Java 25. See each mod's README for details.
 
+### Minecraft / Mod Support Status
+
+| Minecraft | Versions | Status |
+| :--- | :--- | :--- |
+| **26.x** | 26.1.x · 26.2 · 26.3 · 26.4 | ![Features + bug fixes](https://img.shields.io/static/v1?label=&message=features+%2B+bug+fixes&color=brightgreen) |
+| **1.21.x** | 1.21.1 · 1.21.4 | ![Bug fixes only](https://img.shields.io/static/v1?label=&message=bug+fixes+only&color=yellow) |
+
 Maintained by [GatherToCraft](https://www.gathertocraft.com), a team-finder portal that matches Minecraft players by playstyle, edition, schedule, and modpacks.
 
 ## Showcase
