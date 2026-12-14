@@ -2,7 +2,6 @@ package com.gathertocraft.ironcore;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -95,20 +94,8 @@ public class UpgradeItem extends Item {
       newBlockEntity.setChanged();
     }
 
-    level.playSound(
-        null,
-        blockPos,
-        oldState.getSoundType().getBreakSound(),
-        SoundSource.BLOCKS,
-        oldState.getSoundType().getVolume(),
-        oldState.getSoundType().getPitch());
-    level.playSound(
-        null,
-        blockPos,
-        newState.getSoundType().getPlaceSound(),
-        SoundSource.BLOCKS,
-        newState.getSoundType().getVolume(),
-        newState.getSoundType().getPitch());
+    BlockSounds.playBreak(level, blockPos, oldState);
+    BlockSounds.playPlace(level, blockPos, newState);
     if (!player.getAbilities().instabuild) {
       context.getItemInHand().shrink(1);
     }

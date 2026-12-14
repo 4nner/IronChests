@@ -5,8 +5,8 @@ import com.gathertocraft.ironchest.screenhandlers.ChestScreenHandler;
 import com.gathertocraft.ironcore.ContainerGuiLayout;
 import com.gathertocraft.ironcore.ContainerGuiLayout.LayoutKind;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -44,9 +44,16 @@ public class ChestScreen extends AbstractContainerScreen<ChestScreenHandler> {
   }
 
   @Override
-  public void extractBackground(
-      GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-    super.extractBackground(graphics, mouseX, mouseY, partialTick);
+  /*? if >=26.4 { */
+  public void extractBackground(GuiGraphicsExtractor graphics) {
+    super.extractBackground(graphics);
+    /*?} */
+    /*? if <26.4 { */
+    /*public void extractBackground(
+        GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+      super.extractBackground(graphics, mouseX, mouseY, partialTick);
+    */
+    /*?} */
     int xo = this.leftPos;
     int yo = this.topPos;
 
@@ -135,14 +142,13 @@ public class ChestScreen extends AbstractContainerScreen<ChestScreenHandler> {
 
   private static void blitWideStrip(
       GuiGraphicsExtractor graphics, Identifier texture, int x, int y, int width, int height) {
-    graphics.blit(
-        RenderPipelines.GUI_TEXTURED, texture, x, y, 0.0F, 0.0F, width, height, width, height);
+    graphics.blit(GuiPipeline.TEXTURED, texture, x, y, 0.0F, 0.0F, width, height, width, height);
   }
 
   private static void blitVanillaRegion(
       GuiGraphicsExtractor graphics, int x, int y, int width, int height, float u, float v) {
     graphics.blit(
-        RenderPipelines.GUI_TEXTURED,
+        GuiPipeline.TEXTURED,
         ContainerGuiLayout.VANILLA_BACKGROUND,
         x,
         y,

@@ -14,9 +14,9 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
@@ -171,37 +171,37 @@ public enum ChestTypes implements TierSpec {
       case COPPER, GOLD ->
           BlockBehaviour.Properties.of()
               .strength(3.0F, 6.0F)
-              .sound(SoundType.COPPER)
+              .sound(BlockSoundSets.COPPER)
               .requiresCorrectToolForDrops();
       case IRON ->
           BlockBehaviour.Properties.of()
               .strength(5.0F, 6.0F)
-              .sound(SoundType.METAL)
+              .sound(BlockSoundSets.METAL)
               .requiresCorrectToolForDrops();
       case DIAMOND, EMERALD ->
           BlockBehaviour.Properties.of()
               .strength(5.0F, 6.0F)
-              .sound(SoundType.STONE)
+              .sound(BlockSoundSets.STONE)
               .requiresCorrectToolForDrops();
       case CRYSTAL ->
           BlockBehaviour.Properties.of()
               .strength(0.3F, 0.3F)
-              .sound(SoundType.AMETHYST)
+              .sound(BlockSoundSets.AMETHYST_BLOCK)
               .noOcclusion()
               .requiresCorrectToolForDrops();
       case OBSIDIAN ->
           BlockBehaviour.Properties.of()
               .strength(50.0F, 1200.0F)
-              .sound(SoundType.STONE)
+              .sound(BlockSoundSets.STONE)
               .requiresCorrectToolForDrops();
       case NETHERITE ->
           BlockBehaviour.Properties.of()
               .strength(50.0F, 1200.0F)
-              .sound(SoundType.NETHERITE_BLOCK)
+              .sound(BlockSoundSets.NETHERITE_BLOCK)
               .requiresCorrectToolForDrops();
       case WOOD, CHRISTMAS ->
-          BlockBehaviour.Properties.of().strength(2.5F, 2.5F).sound(SoundType.WOOD);
-      case DIRT -> BlockBehaviour.Properties.of().strength(0.5F, 0.5F).sound(SoundType.GRAVEL);
+          BlockBehaviour.Properties.of().strength(2.5F, 2.5F).sound(BlockSoundSets.WOOD);
+      case DIRT -> BlockBehaviour.Properties.of().strength(0.5F, 0.5F).sound(BlockSoundSets.GRAVEL);
       default -> BlockBehaviour.Properties.of();
     };
   }

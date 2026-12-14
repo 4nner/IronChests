@@ -5,14 +5,25 @@ plugins {
 stonecutter {
   parameters {
     // PoseStack.rotateDegrees was added in 26.3; older versions spell it via Axis.
-    // (The replacement target must not occur in authored sources, or switching
-    // the active version cannot restore them exactly.)
     replacements.string(current.parsed.matches('<26.3')) {
       replace('.rotateDegrees(Axis.YP, rotation)', '.mulPose(Axis.YP.rotationDegrees(rotation))')
+    }
+    // 26.4 replaced SoundType constants with data-driven block sound sets.
+    replacements.string(current.parsed.matches('>=26.4')) {
+      replace('import net.minecraft.world.level.block.SoundType;', 'import net.minecraft.world.level.block.sounds.BlockSoundSets;')
+      replace('SoundType.AMETHYST', 'BlockSoundSets.AMETHYST_BLOCK')
+      replace('SoundType.NETHERITE_BLOCK', 'BlockSoundSets.NETHERITE_BLOCK')
+      replace('SoundType.COPPER', 'BlockSoundSets.COPPER')
+      replace('SoundType.METAL', 'BlockSoundSets.METAL')
+      replace('SoundType.STONE', 'BlockSoundSets.STONE')
+      replace('SoundType.WOOD', 'BlockSoundSets.WOOD')
+      replace('SoundType.GRAVEL', 'BlockSoundSets.GRAVEL')
+      replace('import net.minecraft.client.renderer.RenderPipelines;', 'import net.minecraft.client.gui.GuiPipeline;')
+      replace('RenderPipelines.GUI_TEXTURED', 'GuiPipeline.TEXTURED')
     }
   }
 }
 
 def isCi = System.getenv('CI') == 'true'
 if (isCi) stonecutter.active null
-else stonecutter.active '26.3' /* [SC] DO NOT EDIT */
+else stonecutter.active '26.4' /* [SC] DO NOT EDIT */

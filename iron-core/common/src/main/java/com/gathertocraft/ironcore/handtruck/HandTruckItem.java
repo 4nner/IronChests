@@ -1,5 +1,6 @@
 package com.gathertocraft.ironcore.handtruck;
 
+import com.gathertocraft.ironcore.BlockSounds;
 import com.gathertocraft.ironcore.ResizingContainer;
 import com.gathertocraft.ironcore.config.CoreConfig;
 import com.gathertocraft.ironcore.lock.LockGuards;
@@ -15,7 +16,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.Container;
 import net.minecraft.world.InteractionResult;
@@ -118,13 +118,7 @@ public class HandTruckItem extends Item {
     level.removeBlockEntity(pos);
     level.removeBlock(pos, false);
     level.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, pos, Block.getId(state));
-    level.playSound(
-        null,
-        pos,
-        state.getSoundType().getBreakSound(),
-        SoundSource.BLOCKS,
-        state.getSoundType().getVolume(),
-        state.getSoundType().getPitch());
+    BlockSounds.playBreak(level, pos, state);
 
     stack.set(
         ModDataComponents.carriedBlock(), new CarriedBlock(blockId, stateTag, beTag, spawner));
@@ -174,13 +168,7 @@ public class HandTruckItem extends Item {
       }
       fresh.setChanged();
     }
-    level.playSound(
-        null,
-        target,
-        oriented.getSoundType().getPlaceSound(),
-        SoundSource.BLOCKS,
-        oriented.getSoundType().getVolume(),
-        oriented.getSoundType().getPitch());
+    BlockSounds.playPlace(level, target, oriented);
 
     stack.remove(ModDataComponents.carriedBlock());
     if (!player.getAbilities().instabuild) {

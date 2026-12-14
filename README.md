@@ -80,10 +80,10 @@ Then build/test with:
 game launches from any devenv shell:
 
 ```sh
-./gradlew :iron-chests:fabric:26.3:runClient      # or: run-client
-./gradlew :iron-chests:neoforge:26.3:runClient    # or: run-client-neoforge
-./gradlew :iron-chests:fabric:26.3:runServer      # or: run-server
-./gradlew :iron-chests:neoforge:26.3:runServer    # or: run-server-neoforge
+./gradlew :iron-chests:fabric:26.4:runClient      # or: run-client
+./gradlew :iron-chests:neoforge:26.4:runClient    # or: run-client-neoforge
+./gradlew :iron-chests:fabric:26.4:runServer      # or: run-server
+./gradlew :iron-chests:neoforge:26.4:runServer    # or: run-server-neoforge
 ```
 
 The `run-*` scripts default to the active version; pass `--version` for
@@ -92,7 +92,7 @@ another one: `run-client --version 26.1`.
 ### Multi-version development
 
 [Stonecutter](https://stonecutter.kikugie.dev/) builds every supported
-Minecraft version (`26.1`, `26.2`, `26.3`) from one branch:
+Minecraft version (`26.1`, `26.2`, `26.3`, `26.4`) from one branch:
 `./gradlew build` compiles all versions, and CI does the same in detached
 mode. Per-version dependencies live in `gradle.properties` as `mc.<version>.*`.
 

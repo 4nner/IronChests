@@ -109,7 +109,13 @@ public class KeyEditorScreen extends Screen implements MenuAccess<KeyEditorMenu>
 
   private void updateRemoveButtons() {
     for (int i = 0; i < this.removeButtons.size(); i++) {
-      this.removeButtons.get(i).visible = this.scrollOffset + i < this.displayed.size();
+      /*? if >=26.4 { */
+      this.removeButtons.get(i).setVisible(this.scrollOffset + i < this.displayed.size());
+      /*?} */
+      /*? if <26.4 { */
+      /*this.removeButtons.get(i).visible = this.scrollOffset + i < this.displayed.size();
+       */
+      /*?} */
     }
   }
 
@@ -168,9 +174,16 @@ public class KeyEditorScreen extends Screen implements MenuAccess<KeyEditorMenu>
   }
 
   @Override
-  public void extractRenderState(
-      GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-    super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+  /*? if >=26.4 { */
+  public void extractRenderState(GuiGraphicsExtractor graphics) {
+    super.extractRenderState(graphics);
+    /*?} */
+    /*? if <26.4 { */
+    /*public void extractRenderState(
+        GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+      super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+    */
+    /*?} */
     int left = (this.width - 200) / 2;
     int top = layoutTop();
     int visible = visibleRows(top);

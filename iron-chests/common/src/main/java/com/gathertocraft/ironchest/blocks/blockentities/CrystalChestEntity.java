@@ -2,7 +2,6 @@ package com.gathertocraft.ironchest.blocks.blockentities;
 
 import com.gathertocraft.ironchest.blocks.ChestTypes;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
@@ -54,7 +53,13 @@ public class CrystalChestEntity extends GenericChestEntity {
   }
 
   @Override
-  public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+  /*? if >=26.4 { */
+  public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
+    /*?} */
+    /*? if <26.4 { */
+    /*public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+     */
+    /*?} */
     return this.saveWithoutMetadata(registries);
   }
 }

@@ -56,20 +56,42 @@ public class SizedContainerMenu extends AbstractContainerMenu {
     for (int row = 0; row < this.playerRows; row++) {
       for (int column = 0; column < 9; column++) {
         this.addSlot(
+            /*? if >=26.4 { */
             new Slot(
                 playerInventory,
                 column + row * 9 + 9,
                 playerInventoryX + column * ContainerGuiLayout.SLOT_SIZE,
-                playerInventoryY + row * ContainerGuiLayout.SLOT_SIZE));
+                playerInventoryY + row * ContainerGuiLayout.SLOT_SIZE,
+                Slot.Section.INVENTORY));
+        /*?} */
+        /*? if <26.4 { */
+        /*new Slot(
+            playerInventory,
+            column + row * 9 + 9,
+            playerInventoryX + column * ContainerGuiLayout.SLOT_SIZE,
+            playerInventoryY + row * ContainerGuiLayout.SLOT_SIZE));
+        */
+        /*?} */
       }
     }
     for (int column = 0; column < 9; column++) {
       this.addSlot(
+          /*? if >=26.4 { */
           new Slot(
               playerInventory,
               column,
               playerInventoryX + column * ContainerGuiLayout.SLOT_SIZE,
-              playerInventoryY + hotbarOffset));
+              playerInventoryY + hotbarOffset,
+              Slot.Section.HOTBAR));
+      /*?} */
+      /*? if <26.4 { */
+      /*new Slot(
+          playerInventory,
+          column,
+          playerInventoryX + column * ContainerGuiLayout.SLOT_SIZE,
+          playerInventoryY + hotbarOffset));
+      */
+      /*?} */
     }
   }
 
@@ -146,7 +168,13 @@ public class SizedContainerMenu extends AbstractContainerMenu {
     private final int slotIndex;
 
     ConstrainedSlot(Container container, int slotIndex, int x, int y) {
-      super(container, slotIndex, x, y);
+      /*? if >=26.4 { */
+      super(container, slotIndex, x, y, Slot.Section.CONTAINER);
+      /*?} */
+      /*? if <26.4 { */
+      /*super(container, slotIndex, x, y);
+       */
+      /*?} */
       this.container = container;
       this.slotIndex = slotIndex;
     }

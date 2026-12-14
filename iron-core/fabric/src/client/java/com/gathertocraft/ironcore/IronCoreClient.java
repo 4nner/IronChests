@@ -15,7 +15,17 @@ import net.minecraft.client.gui.screens.MenuScreens;
 public class IronCoreClient implements ClientModInitializer {
   @Override
   public void onInitializeClient() {
-    MenuScreens.register(KeyEditorMenus.getType(), KeyEditorScreen::new);
+    /*? if >=26.4 { */
+    @SuppressWarnings("unchecked")
+    var screens =
+        (net.minecraft.core.WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>)
+            net.minecraft.client.core.registries.BuiltInClientRegistries.MENU_SCREEN;
+    MenuScreens.register(screens, KeyEditorMenus.getType(), KeyEditorScreen::new);
+    /*?} */
+    /*? if <26.4 { */
+    /*MenuScreens.register(KeyEditorMenus.getType(), KeyEditorScreen::new);
+     */
+    /*?} */
     KeyEditorNet.init(ClientPlayNetworking::send);
     ItemTooltipCallback.EVENT.register(
         (stack, context, flag, lines) -> {
