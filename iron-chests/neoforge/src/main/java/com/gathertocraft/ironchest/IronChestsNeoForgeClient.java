@@ -52,7 +52,9 @@ public class IronChestsNeoForgeClient {
         (EntityRenderersEvent.RegisterRenderers event) -> {
           for (ChestTypes type : ChestTypes.PLAYABLE) {
             event.registerBlockEntityRenderer(
-                (BlockEntityType<GenericChestEntity>) type.getBlockEntityType(), chestRenderer());
+                (net.minecraft.world.level.block.entity.BlockEntityType<GenericChestEntity>)
+                    type.getBlockEntityType(),
+                chestRenderer());
           }
         });
     */
